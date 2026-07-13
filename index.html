@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Insurance Reimbursement Rates | SimplePractice</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #F0EBE0;
+      min-height: 100vh;
+      color: #16322A;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    .header {
+      background: #16322A;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      background: #F6C016;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Page layout ─────────────────────────────────── */
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 44px 40px 60px;
+    }
+
+    /* ── Card ────────────────────────────────────────── */
+    .card {
+      background: #FBF6EA;
+      border-radius: 20px;
+      border: 1.5px solid #E2DAC8;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .card-stripe {
+      height: 7px;
+      background: #F6C016;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .card-inner {
+      padding: 36px 40px 44px;
+    }
+
+    /* ── Title ───────────────────────────────────────── */
+    .title-block {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #16322A;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .subhead {
+      font-size: 14px;
+      color: #4B6058;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    /* ── Filter bar ──────────────────────────────────── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      position: relative;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border: 2px solid #16322A;
+      border-radius: 100px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: #16322A;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover { background: rgba(22,50,42,0.06); }
+
+    .pill-btn.open {
+      background: #16322A;
+      color: #fff;
+    }
+
+    .chevron {
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.open .chevron { transform: rotate(180deg); }
+
+    /* ── Dropdown ─────────────────────────────────────── */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid #E2DAC8;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      overflow: hidden;
+      z-index: 500;
+    }
+
+    .dropdown.is-open { display: block; }
+
+    .dropdown-search {
+      padding: 10px 14px;
+      border-bottom: 1px solid #EEE9DC;
+    }
+
+    .dropdown-search input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #16322A;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .dropdown-search input::placeholder { color: #9CA8A4; }
+
+    .dropdown-options {
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .dropdown-options::-webkit-scrollbar { width: 4px; }
+    .dropdown-options::-webkit-scrollbar-thumb { background: #E2DAC8; border-radius: 2px; }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #16322A;
+      cursor: pointer;
+      transition: background 0.1s;
+      user-select: none;
+    }
+
+    .opt:hover { background: #F5F0E6; }
+    .opt.selected { background: #F0EBE0; }
+
+    .opt-label { display: flex; flex-direction: column; gap: 2px; }
+    .opt-sub { font-size: 11px; color: #9CA8A4; }
+
+    .opt-check { color: #16322A; flex-shrink: 0; }
+
+    /* CPT checkbox */
+    .cpt-check-box {
+      width: 18px; height: 18px;
+      border-radius: 4px;
+      border: 2px solid #C8CEC9;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .cpt-check-box.checked {
+      background: #16322A;
+      border-color: #16322A;
+    }
+
+    .cpt-opt-label {
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .cpt-code-tag {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .cpt-desc {
+      font-size: 12px;
+      color: #4B6058;
+    }
+
+    /* ── Rate table ───────────────────────────────────── */
+    .table-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #E2DAC8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #16322A;
+      color: #fff;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    thead th:not(:first-child) {
+      text-align: right;
+    }
+
+    .th-payer { width: 220px; }
+
+    .cpt-badge {
+      display: inline-block;
+      background: #FCE7A6;
+      color: #16322A;
+      border-radius: 100px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cpt-th-desc {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.6;
+      margin-top: 3px;
+    }
+
+    tbody tr {
+      border-top: 1px solid #EEE9DC;
+      background: #fff;
+    }
+
+    tbody tr:first-child { border-top: none; }
+
+    tbody tr:hover { background: #FDFAF4; }
+
+    tbody td {
+      padding: 18px;
+      font-size: 14px;
+      color: #16322A;
+    }
+
+    tbody td:not(:first-child) { text-align: right; }
+
+    .payer-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .payer-logo {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .payer-name {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .rate-val {
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-empty { color: #C8CEC9; font-size: 14px; }
+
+    /* ── Empty / no CPT selected ─────────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      color: #9CA8A4;
+      font-size: 14px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #E2DAC8;
+    }
+
+    /* ── CTA footer ───────────────────────────────────── */
+    .cta-block {
+      background: #16322A;
+      border-radius: 18px;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .cta-copy h3 {
+      color: #fff;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+
+    .cta-copy p {
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #F6C016;
+      color: #16322A;
+      border: none;
+      border-radius: 100px;
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .cta-btn:active { transform: translateY(0); }
+
+    /* ── Disclosure ───────────────────────────────────── */
+    .disclosure {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #9CA8A4;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── Overlay ──────────────────────────────────────── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <a class="logo" href="https://www.simplepractice.com" target="_blank" rel="noopener">
+    <div class="logo-mark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2C5.134 2 2 5.134 2 9s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 3.5a1.75 1.75 0 110 3.5 1.75 1.75 0 010-3.5zm0 8.75a5.25 5.25 0 01-4.375-2.362C4.643 10.5 7.044 9.75 9 9.75s4.357.75 4.375 2.138A5.25 5.25 0 019 14.25z" fill="#16322A"/>
+      </svg>
+    </div>
+    SimplePractice
+  </a>
+</header>
+
+<!-- Page -->
+<div class="page">
+
+  <!-- Card -->
+  <div class="card">
+    <div class="card-stripe"></div>
+    <div class="card-inner">
+
+      <div class="title-block">
+        <h1>Insurance Reimbursement Rates</h1>
+        <p class="subhead">Select your criteria below to view median expected insurance reimbursement rates for mental health providers with independent relationships to the insurance companies. Rates are medians derived from publicly available transparency in coverage files made available by insurance companies.</p>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" id="filterBar">
+
+        <div class="filter-pill" id="pill-state">
+          <button class="pill-btn" id="btn-state" onclick="app.toggle('state')">
+            <span id="lbl-state">California</span>
+            <svg class="chevron" width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2.5 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown" id="dd-state">
+            <div class="dropdown-search">
+              <input type="text" id="state-search" placeholder="Search states…" oninput="app.filterStates(this.value)" autocomplete="off">
+            </div>
+            <div class="dropdown-options" id="opts-state"></div>
+          </div>
+        </div>
+
+        <div class="filter-pill" id="pill-license">
+          <button class="pill-btn" id="btn-license" onclick="app.toggle('license')">
+            <span id="lbl-license">Masters Level</span>
+            <svg class="chevron" width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2.5 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown" id="dd-license">
+            <div class="dropdown-options" id="opts-license"></div>
+          </div>
+        </div>
+
+        <div class="filter-pill" id="pill-cpt" style="display:none">
+          <button class="pill-btn" id="btn-cpt" onclick="app.toggle('cpt')">
+            <span id="lbl-cpt">1 code selected</span>
+            <svg class="chevron" width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2.5 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown" id="dd-cpt" style="min-width:300px">
+            <div class="dropdown-options" id="opts-cpt"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Table area -->
+      <div id="table-area"></div>
+
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="cta-copy">
+      <h3>Ready to get credentialed?</h3>
+      <p>SimplePractice helps you panel with insurers and manage your entire practice in one place.</p>
+    </div>
+    <a class="cta-btn" href="https://www.simplepractice.com" target="_blank" rel="noopener">
+      Get started with SimplePractice
+    </a>
+  </div>
+
+  <p class="disclosure">Rate ranges shown are estimates based on median reimbursement data from publicly available payer transparency files. Actual contracted rates vary by provider, location, and individual payer contract terms. SimplePractice makes no guarantees about specific reimbursement amounts.</p>
+
+</div>
+
+<script>
+// ── Static data ──────────────────────────────────────────────────────────────
+
+const STATES = [
+  {v:'AL',l:'Alabama'},{v:'AK',l:'Alaska'},{v:'AZ',l:'Arizona'},{v:'AR',l:'Arkansas'},
+  {v:'CA',l:'California'},{v:'CO',l:'Colorado'},{v:'CT',l:'Connecticut'},{v:'DE',l:'Delaware'},
+  {v:'FL',l:'Florida'},{v:'GA',l:'Georgia'},{v:'HI',l:'Hawaii'},{v:'ID',l:'Idaho'},
+  {v:'IL',l:'Illinois'},{v:'IN',l:'Indiana'},{v:'IA',l:'Iowa'},{v:'KS',l:'Kansas'},
+  {v:'KY',l:'Kentucky'},{v:'LA',l:'Louisiana'},{v:'ME',l:'Maine'},{v:'MD',l:'Maryland'},
+  {v:'MA',l:'Massachusetts'},{v:'MI',l:'Michigan'},{v:'MN',l:'Minnesota'},{v:'MS',l:'Mississippi'},
+  {v:'MO',l:'Missouri'},{v:'MT',l:'Montana'},{v:'NE',l:'Nebraska'},{v:'NV',l:'Nevada'},
+  {v:'NH',l:'New Hampshire'},{v:'NJ',l:'New Jersey'},{v:'NM',l:'New Mexico'},{v:'NY',l:'New York'},
+  {v:'NC',l:'North Carolina'},{v:'ND',l:'North Dakota'},{v:'OH',l:'Ohio'},{v:'OK',l:'Oklahoma'},
+  {v:'OR',l:'Oregon'},{v:'PA',l:'Pennsylvania'},{v:'RI',l:'Rhode Island'},{v:'SC',l:'South Carolina'},
+  {v:'SD',l:'South Dakota'},{v:'TN',l:'Tennessee'},{v:'TX',l:'Texas'},{v:'UT',l:'Utah'},
+  {v:'VT',l:'Vermont'},{v:'VA',l:'Virginia'},{v:'WA',l:'Washington'},{v:'WV',l:'West Virginia'},
+  {v:'WI',l:'Wisconsin'},{v:'WY',l:'Wyoming'},
+];
+
+const LICENSES = [
+  {v:'MASTERS', l:'Masters Level',  sub:'Counselors, Social Workers, LMFTs'},
+  {v:'PHD',     l:'PhD / PsyD',     sub:'Psychologists'},
+  {v:'MD',      l:'MD / Psychiatry',sub:'Psychiatrists'},
+];
+
+const CPTS = [
+  {code:'90837', desc:'Psychotherapy, 60 min'},
+];
+
+const PAYERS = [
+  {id:'aetna', name:'Aetna',             initials:'AE', color:'#7D3F98'},
+  {id:'uhc',   name:'United Healthcare', initials:'UH', color:'#2E5BBA'},
+  {id:'cigna', name:'Cigna',             initials:'CI', color:'#0E8C63'},
+];
+
+// ── Rate lookup — sourced from Jul2026 Rate Checker Data - MASTER.csv ────────
+// Key format: "STATE|LICENSE|PAYER_ID|CPT" → median reimbursement (integer $)
+// Optum data mapped to uhc (Optum is UHC's behavioral health subsidiary)
+// Cells with <50 providers excluded per data quality threshold
+
+const RATES = {
+  "AK|MASTERS|aetna|90837": 226,
+  "AK|MASTERS|uhc|90837": 274,
+  "AL|MASTERS|aetna|90837": 142,
+  "AL|MASTERS|cigna|90837": 99,
+  "AL|MASTERS|uhc|90837": 105,
+  "AL|MD|uhc|90837": 140,
+  "AL|PHD|uhc|90837": 140,
+  "AR|MASTERS|aetna|90837": 116,
+  "AR|MASTERS|cigna|90837": 101,
+  "AR|MASTERS|uhc|90837": 105,
+  "AR|PHD|uhc|90837": 140,
+  "AZ|MASTERS|aetna|90837": 140,
+  "AZ|MASTERS|cigna|90837": 103,
+  "AZ|MASTERS|uhc|90837": 110,
+  "AZ|MD|cigna|90837": 170,
+  "AZ|MD|uhc|90837": 147,
+  "AZ|PHD|aetna|90837": 140,
+  "AZ|PHD|cigna|90837": 119,
+  "AZ|PHD|uhc|90837": 147,
+  "CA|MASTERS|aetna|90837": 151,
+  "CA|MASTERS|cigna|90837": 112,
+  "CA|MASTERS|uhc|90837": 116,
+  "CA|MD|aetna|90837": 151,
+  "CA|MD|cigna|90837": 180,
+  "CA|MD|uhc|90837": 154,
+  "CA|PHD|aetna|90837": 151,
+  "CA|PHD|cigna|90837": 129,
+  "CA|PHD|uhc|90837": 154,
+  "CO|MASTERS|aetna|90837": 158,
+  "CO|MASTERS|cigna|90837": 106,
+  "CO|MASTERS|uhc|90837": 114,
+  "CO|MD|cigna|90837": 165,
+  "CO|MD|uhc|90837": 152,
+  "CO|PHD|aetna|90837": 158,
+  "CO|PHD|cigna|90837": 121,
+  "CO|PHD|uhc|90837": 147,
+  "CT|MASTERS|aetna|90837": 163,
+  "CT|MASTERS|cigna|90837": 108,
+  "CT|MASTERS|uhc|90837": 132,
+  "CT|MD|cigna|90837": 157,
+  "CT|MD|uhc|90837": 176,
+  "CT|PHD|aetna|90837": 163,
+  "CT|PHD|cigna|90837": 123,
+  "CT|PHD|uhc|90837": 170,
+  "DE|MASTERS|aetna|90837": 143,
+  "DE|MASTERS|cigna|90837": 104,
+  "DE|MASTERS|uhc|90837": 110,
+  "DE|PHD|uhc|90837": 147,
+  "FL|MASTERS|aetna|90837": 106,
+  "FL|MASTERS|cigna|90837": 102,
+  "FL|MASTERS|uhc|90837": 110,
+  "FL|MD|aetna|90837": 106,
+  "FL|MD|cigna|90837": 152,
+  "FL|MD|uhc|90837": 154,
+  "FL|PHD|aetna|90837": 106,
+  "FL|PHD|cigna|90837": 120,
+  "FL|PHD|uhc|90837": 147,
+  "GA|MASTERS|aetna|90837": 124,
+  "GA|MASTERS|cigna|90837": 103,
+  "GA|MASTERS|uhc|90837": 110,
+  "GA|MD|aetna|90837": 124,
+  "GA|MD|cigna|90837": 152,
+  "GA|MD|uhc|90837": 147,
+  "GA|PHD|aetna|90837": 124,
+  "GA|PHD|cigna|90837": 113,
+  "GA|PHD|uhc|90837": 147,
+  "HI|MASTERS|cigna|90837": 134,
+  "HI|MASTERS|uhc|90837": 110,
+  "HI|PHD|cigna|90837": 171,
+  "HI|PHD|uhc|90837": 147,
+  "IA|MASTERS|aetna|90837": 148,
+  "IA|MASTERS|cigna|90837": 178,
+  "IA|MASTERS|uhc|90837": 105,
+  "IA|MD|cigna|90837": 178,
+  "IA|MD|uhc|90837": 146,
+  "IA|PHD|cigna|90837": 186,
+  "IA|PHD|uhc|90837": 140,
+  "ID|MASTERS|aetna|90837": 144,
+  "ID|MASTERS|cigna|90837": 99,
+  "ID|MASTERS|uhc|90837": 110,
+  "ID|PHD|cigna|90837": 85,
+  "ID|PHD|uhc|90837": 146,
+  "IL|MASTERS|aetna|90837": 155,
+  "IL|MASTERS|cigna|90837": 99,
+  "IL|MASTERS|uhc|90837": 116,
+  "IL|MD|cigna|90837": 142,
+  "IL|MD|uhc|90837": 154,
+  "IL|PHD|aetna|90837": 155,
+  "IL|PHD|cigna|90837": 114,
+  "IL|PHD|uhc|90837": 147,
+  "IN|MASTERS|aetna|90837": 143,
+  "IN|MASTERS|cigna|90837": 100,
+  "IN|MASTERS|uhc|90837": 105,
+  "IN|MD|cigna|90837": 142,
+  "IN|MD|uhc|90837": 140,
+  "IN|PHD|aetna|90837": 143,
+  "IN|PHD|cigna|90837": 85,
+  "IN|PHD|uhc|90837": 140,
+  "KS|MASTERS|aetna|90837": 141,
+  "KS|MASTERS|cigna|90837": 99,
+  "KS|MASTERS|uhc|90837": 105,
+  "KS|PHD|aetna|90837": 141,
+  "KS|PHD|cigna|90837": 117,
+  "KS|PHD|uhc|90837": 140,
+  "KY|MASTERS|aetna|90837": 137,
+  "KY|MASTERS|cigna|90837": 129,
+  "KY|MASTERS|uhc|90837": 105,
+  "KY|MD|cigna|90837": 147,
+  "KY|MD|uhc|90837": 140,
+  "KY|PHD|cigna|90837": 122,
+  "KY|PHD|uhc|90837": 140,
+  "LA|MASTERS|aetna|90837": 139,
+  "LA|MASTERS|cigna|90837": 104,
+  "LA|MASTERS|uhc|90837": 110,
+  "LA|MD|cigna|90837": 141,
+  "LA|MD|uhc|90837": 147,
+  "LA|PHD|uhc|90837": 147,
+  "MA|MASTERS|aetna|90837": 192,
+  "MA|MASTERS|cigna|90837": 102,
+  "MA|MASTERS|uhc|90837": 132,
+  "MA|MD|aetna|90837": 192,
+  "MA|MD|cigna|90837": 145,
+  "MA|MD|uhc|90837": 176,
+  "MA|PHD|aetna|90837": 192,
+  "MA|PHD|cigna|90837": 116,
+  "MA|PHD|uhc|90837": 170,
+  "MD|MASTERS|aetna|90837": 135,
+  "MD|MASTERS|cigna|90837": 104,
+  "MD|MASTERS|uhc|90837": 116,
+  "MD|MD|aetna|90837": 135,
+  "MD|MD|cigna|90837": 152,
+  "MD|MD|uhc|90837": 154,
+  "MD|PHD|aetna|90837": 135,
+  "MD|PHD|cigna|90837": 119,
+  "MD|PHD|uhc|90837": 154,
+  "ME|MASTERS|aetna|90837": 140,
+  "ME|MASTERS|cigna|90837": 101,
+  "ME|MASTERS|uhc|90837": 126,
+  "ME|PHD|cigna|90837": 85,
+  "ME|PHD|uhc|90837": 162,
+  "MI|MASTERS|aetna|90837": 168,
+  "MI|MASTERS|cigna|90837": 102,
+  "MI|MASTERS|uhc|90837": 110,
+  "MI|MD|aetna|90837": 168,
+  "MI|MD|cigna|90837": 157,
+  "MI|MD|uhc|90837": 147,
+  "MI|PHD|aetna|90837": 168,
+  "MI|PHD|cigna|90837": 85,
+  "MI|PHD|uhc|90837": 147,
+  "MN|MASTERS|aetna|90837": 210,
+  "MN|MASTERS|cigna|90837": 100,
+  "MN|MASTERS|uhc|90837": 148,
+  "MN|MD|uhc|90837": 197,
+  "MN|PHD|aetna|90837": 210,
+  "MN|PHD|uhc|90837": 197,
+  "MO|MASTERS|aetna|90837": 147,
+  "MO|MASTERS|cigna|90837": 102,
+  "MO|MASTERS|uhc|90837": 110,
+  "MO|MD|cigna|90837": 145,
+  "MO|MD|uhc|90837": 147,
+  "MO|PHD|aetna|90837": 147,
+  "MO|PHD|cigna|90837": 120,
+  "MO|PHD|uhc|90837": 147,
+  "MS|MASTERS|aetna|90837": 194,
+  "MS|MASTERS|cigna|90837": 101,
+  "MS|MASTERS|uhc|90837": 105,
+  "MS|MD|cigna|90837": 150,
+  "MS|PHD|uhc|90837": 140,
+  "MT|MASTERS|cigna|90837": 156,
+  "MT|MASTERS|uhc|90837": 129,
+  "MT|PHD|cigna|90837": 179,
+  "MT|PHD|uhc|90837": 172,
+  "NC|MASTERS|aetna|90837": 185,
+  "NC|MASTERS|cigna|90837": 103,
+  "NC|MASTERS|uhc|90837": 105,
+  "NC|MD|aetna|90837": 185,
+  "NC|MD|cigna|90837": 150,
+  "NC|MD|uhc|90837": 140,
+  "NC|PHD|aetna|90837": 185,
+  "NC|PHD|cigna|90837": 118,
+  "NC|PHD|uhc|90837": 140,
+  "ND|MASTERS|uhc|90837": 133,
+  "NE|MASTERS|aetna|90837": 148,
+  "NE|MASTERS|cigna|90837": 205,
+  "NE|MASTERS|uhc|90837": 131,
+  "NE|PHD|cigna|90837": 241,
+  "NE|PHD|uhc|90837": 148,
+  "NH|MASTERS|aetna|90837": 147,
+  "NH|MASTERS|cigna|90837": 97,
+  "NH|MASTERS|uhc|90837": 126,
+  "NH|PHD|cigna|90837": 111,
+  "NH|PHD|uhc|90837": 162,
+  "NJ|MASTERS|aetna|90837": 170,
+  "NJ|MASTERS|cigna|90837": 112,
+  "NJ|MASTERS|uhc|90837": 116,
+  "NJ|MD|aetna|90837": 170,
+  "NJ|MD|cigna|90837": 162,
+  "NJ|MD|uhc|90837": 154,
+  "NJ|PHD|aetna|90837": 170,
+  "NJ|PHD|cigna|90837": 130,
+  "NJ|PHD|uhc|90837": 154,
+  "NM|MASTERS|aetna|90837": 144,
+  "NM|MASTERS|cigna|90837": 102,
+  "NM|MASTERS|uhc|90837": 110,
+  "NM|PHD|uhc|90837": 147,
+  "NV|MASTERS|aetna|90837": 147,
+  "NV|MASTERS|cigna|90837": 107,
+  "NV|MASTERS|uhc|90837": 110,
+  "NV|MD|cigna|90837": 149,
+  "NV|PHD|uhc|90837": 147,
+  "NY|MASTERS|aetna|90837": 161,
+  "NY|MASTERS|cigna|90837": 99,
+  "NY|MASTERS|uhc|90837": 121,
+  "NY|MD|aetna|90837": 161,
+  "NY|MD|cigna|90837": 165,
+  "NY|MD|uhc|90837": 162,
+  "NY|PHD|aetna|90837": 161,
+  "NY|PHD|cigna|90837": 130,
+  "NY|PHD|uhc|90837": 162,
+  "OH|MASTERS|aetna|90837": 149,
+  "OH|MASTERS|cigna|90837": 101,
+  "OH|MASTERS|uhc|90837": 110,
+  "OH|MD|cigna|90837": 144,
+  "OH|MD|uhc|90837": 147,
+  "OH|PHD|aetna|90837": 149,
+  "OH|PHD|cigna|90837": 134,
+  "OH|PHD|uhc|90837": 147,
+  "OK|MASTERS|aetna|90837": 143,
+  "OK|MASTERS|cigna|90837": 102,
+  "OK|MASTERS|uhc|90837": 105,
+  "OK|PHD|cigna|90837": 117,
+  "OK|PHD|uhc|90837": 140,
+  "OR|MASTERS|aetna|90837": 190,
+  "OR|MASTERS|cigna|90837": 100,
+  "OR|MASTERS|uhc|90837": 189,
+  "OR|MD|aetna|90837": 190,
+  "OR|PHD|aetna|90837": 190,
+  "OR|PHD|cigna|90837": 114,
+  "OR|PHD|uhc|90837": 252,
+  "PA|MASTERS|aetna|90837": 150,
+  "PA|MASTERS|cigna|90837": 101,
+  "PA|MASTERS|uhc|90837": 110,
+  "PA|MD|aetna|90837": 150,
+  "PA|MD|cigna|90837": 143,
+  "PA|MD|uhc|90837": 147,
+  "PA|PHD|aetna|90837": 150,
+  "PA|PHD|cigna|90837": 118,
+  "PA|PHD|uhc|90837": 147,
+  "RI|MASTERS|aetna|90837": 169,
+  "RI|MASTERS|cigna|90837": 102,
+  "RI|MASTERS|uhc|90837": 116,
+  "RI|PHD|uhc|90837": 154,
+  "SC|MASTERS|aetna|90837": 136,
+  "SC|MASTERS|cigna|90837": 96,
+  "SC|MASTERS|uhc|90837": 105,
+  "SC|MD|cigna|90837": 151,
+  "SC|MD|uhc|90837": 140,
+  "SC|PHD|cigna|90837": 85,
+  "SC|PHD|uhc|90837": 140,
+  "SD|MASTERS|cigna|90837": 205,
+  "SD|MASTERS|uhc|90837": 118,
+  "SD|PHD|cigna|90837": 225,
+  "TN|MASTERS|aetna|90837": 133,
+  "TN|MASTERS|cigna|90837": 99,
+  "TN|MASTERS|uhc|90837": 105,
+  "TN|MD|cigna|90837": 150,
+  "TN|MD|uhc|90837": 140,
+  "TN|PHD|aetna|90837": 133,
+  "TN|PHD|cigna|90837": 114,
+  "TN|PHD|uhc|90837": 140,
+  "TX|MASTERS|aetna|90837": 150,
+  "TX|MASTERS|cigna|90837": 100,
+  "TX|MASTERS|uhc|90837": 110,
+  "TX|MD|aetna|90837": 150,
+  "TX|MD|cigna|90837": 142,
+  "TX|MD|uhc|90837": 147,
+  "TX|PHD|aetna|90837": 150,
+  "TX|PHD|cigna|90837": 108,
+  "TX|PHD|uhc|90837": 147,
+  "UT|MASTERS|aetna|90837": 123,
+  "UT|MASTERS|cigna|90837": 103,
+  "UT|MASTERS|uhc|90837": 110,
+  "UT|MD|cigna|90837": 144,
+  "UT|MD|uhc|90837": 147,
+  "UT|PHD|aetna|90837": 123,
+  "UT|PHD|cigna|90837": 118,
+  "UT|PHD|uhc|90837": 147,
+  "VA|MASTERS|aetna|90837": 146,
+  "VA|MASTERS|cigna|90837": 105,
+  "VA|MASTERS|uhc|90837": 110,
+  "VA|MD|aetna|90837": 141,
+  "VA|MD|cigna|90837": 144,
+  "VA|MD|uhc|90837": 147,
+  "VA|PHD|aetna|90837": 146,
+  "VA|PHD|cigna|90837": 120,
+  "VA|PHD|uhc|90837": 147,
+  "VT|MASTERS|cigna|90837": 98,
+  "VT|MASTERS|uhc|90837": 110,
+  "VT|PHD|cigna|90837": 104,
+  "VT|PHD|uhc|90837": 147,
+  "WA|MASTERS|aetna|90837": 143,
+  "WA|MASTERS|cigna|90837": 99,
+  "WA|MASTERS|uhc|90837": 159,
+  "WA|MD|cigna|90837": 150,
+  "WA|MD|uhc|90837": 213,
+  "WA|PHD|aetna|90837": 143,
+  "WA|PHD|cigna|90837": 119,
+  "WA|PHD|uhc|90837": 213,
+  "WI|MASTERS|aetna|90837": 148,
+  "WI|MASTERS|cigna|90837": 101,
+  "WI|MASTERS|uhc|90837": 121,
+  "WI|MD|cigna|90837": 150,
+  "WI|MD|uhc|90837": 161,
+  "WI|PHD|aetna|90837": 148,
+  "WI|PHD|cigna|90837": 115,
+  "WI|PHD|uhc|90837": 161,
+  "WV|MASTERS|aetna|90837": 139,
+  "WV|MASTERS|cigna|90837": 103,
+  "WV|MASTERS|uhc|90837": 110,
+  "WV|MD|cigna|90837": 150,
+  "WV|PHD|uhc|90837": 147,
+  "WY|MASTERS|cigna|90837": 106,
+  "WY|MASTERS|uhc|90837": 134,
+};
+
+function median(st, lic, payerId, cpt) {
+  const val = RATES[`${st}|${lic}|${payerId}|${cpt}`];
+  return val !== undefined ? val : null;
+}
+
+function rateRange(m) {
+  return `$${m - 5}–$${m + 5}`;
+}
+
+// ── App state ────────────────────────────────────────────────────────────────
+
+const s = {
+  state:   'CA',
+  license: 'MASTERS',
+  cpts:    ['90837'],
+  open:    null,
+  stateSearch: '',
+};
+
+// ── SVG helpers ──────────────────────────────────────────────────────────────
+
+const checkSvg = (stroke='#16322A') =>
+  `<svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+    <path d="M2 6.5l3.5 3.5 5.5-5.5" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+
+const checkboxSvg = (checked) => checked
+  ? `<div class="cpt-check-box checked">${checkSvg('#fff')}</div>`
+  : `<div class="cpt-check-box"></div>`;
+
+// ── Render ───────────────────────────────────────────────────────────────────
+
+function render() {
+  // Pills
+  document.getElementById('lbl-state').textContent   = STATES.find(x => x.v === s.state).l;
+  document.getElementById('lbl-license').textContent = LICENSES.find(x => x.v === s.license).l;
+  const n = s.cpts.length;
+  document.getElementById('lbl-cpt').textContent = n === 1 ? '1 code selected' : `${n} codes selected`;
+
+  ['state','license','cpt'].forEach(k => {
+    const btn = document.getElementById(`btn-${k}`);
+    const dd  = document.getElementById(`dd-${k}`);
+    const isOpen = s.open === k;
+    btn.classList.toggle('open', isOpen);
+    dd.classList.toggle('is-open', isOpen);
+  });
+
+  // Overlay
+  const existing = document.getElementById('overlay');
+  if (s.open && !existing) {
+    const el = document.createElement('div');
+    el.id = 'overlay';
+    el.className = 'overlay';
+    el.onclick = () => { s.open = null; render(); };
+    document.body.appendChild(el);
+  } else if (!s.open && existing) {
+    existing.remove();
+  }
+
+  // State options
+  const stSearch = s.stateSearch.toLowerCase();
+  document.getElementById('opts-state').innerHTML =
+    STATES.filter(x => x.l.toLowerCase().includes(stSearch)).map(x => `
+      <div class="opt ${x.v === s.state ? 'selected' : ''}" onclick="app.pickState('${x.v}')">
+        <span>${x.l}</span>
+        ${x.v === s.state ? checkSvg() : ''}
+      </div>
+    `).join('');
+
+  // License options
+  document.getElementById('opts-license').innerHTML =
+    LICENSES.map(x => `
+      <div class="opt ${x.v === s.license ? 'selected' : ''}" onclick="app.pickLicense('${x.v}')">
+        <span class="opt-label">
+          <span style="font-weight:${x.v === s.license ? 600 : 400}">${x.l}</span>
+          <span class="opt-sub">${x.sub}</span>
+        </span>
+        ${x.v === s.license ? `<span class="opt-check">${checkSvg()}</span>` : ''}
+      </div>
+    `).join('');
+
+  // CPT options
+  document.getElementById('opts-cpt').innerHTML =
+    CPTS.map(c => {
+      const checked = s.cpts.includes(c.code);
+      return `
+        <div class="opt ${checked ? 'selected' : ''}" onclick="app.toggleCpt('${c.code}')">
+          <span class="cpt-opt-label">
+            ${checkboxSvg(checked)}
+            <span>
+              <span class="cpt-code-tag">${c.code}</span>
+              <span class="cpt-desc"> — ${c.desc}</span>
+            </span>
+          </span>
+        </div>
+      `;
+    }).join('');
+
+  // Table
+  renderTable();
+}
+
+function renderTable() {
+  const area = document.getElementById('table-area');
+  const cols = CPTS.filter(c => s.cpts.includes(c.code));
+
+  if (cols.length === 0) {
+    area.innerHTML = `<div class="empty-state">Select at least one CPT code above to view rates.</div>`;
+    return;
+  }
+
+  const thCols = cols.map(c => `
+    <th>
+      <span class="cpt-badge">${c.code}</span>
+      <span class="cpt-th-desc">${c.desc}</span>
+    </th>
+  `).join('');
+
+  const rows = PAYERS.map(p => {
+    const cells = cols.map(c => {
+      const m = median(s.state, s.license, p.id, c.code);
+      const cell = m !== null
+        ? `<span class="rate-val">${rateRange(m)}</span>`
+        : `<span class="rate-empty">—</span>`;
+      return `<td>${cell}</td>`;
+    }).join('');
+
+    return `
+      <tr>
+        <td>
+          <div class="payer-cell">
+            <div class="payer-logo" style="background:${p.color}">${p.initials}</div>
+            <span class="payer-name">${p.name}</span>
+          </div>
+        </td>
+        ${cells}
+      </tr>
+    `;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="th-payer">Insurance Company</th>
+            ${thCols}
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ── Actions ──────────────────────────────────────────────────────────────────
+
+const app = {
+  toggle(key) {
+    s.open = s.open === key ? null : key;
+    if (key === 'state' && s.open === 'state') {
+      s.stateSearch = '';
+      document.getElementById('state-search').value = '';
+      setTimeout(() => document.getElementById('state-search').focus(), 30);
+    }
+    render();
+  },
+
+  filterStates(val) {
+    s.stateSearch = val;
+    const stSearch = val.toLowerCase();
+    document.getElementById('opts-state').innerHTML =
+      STATES.filter(x => x.l.toLowerCase().includes(stSearch)).map(x => `
+        <div class="opt ${x.v === s.state ? 'selected' : ''}" onclick="app.pickState('${x.v}')">
+          <span>${x.l}</span>
+          ${x.v === s.state ? checkSvg() : ''}
+        </div>
+      `).join('');
+  },
+
+  pickState(v) {
+    s.state = v;
+    s.open = null;
+    s.stateSearch = '';
+    render();
+  },
+
+  pickLicense(v) {
+    s.license = v;
+    s.open = null;
+    render();
+  },
+
+  toggleCpt(code) {
+    const idx = s.cpts.indexOf(code);
+    if (idx >= 0) {
+      if (s.cpts.length === 1) return;
+      s.cpts = s.cpts.filter(c => c !== code);
+    } else {
+      const order = CPTS.map(c => c.code);
+      s.cpts = order.filter(c => [...s.cpts, code].includes(c));
+    }
+    render();
+  },
+};
+
+// ── Boot ─────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
